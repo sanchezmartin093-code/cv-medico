@@ -3,19 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <script>
-        // Prevención síncrona de FOUT (Flash of Untranslated Text) y destello de tema claro (Theme Flash)
+        // Prevención síncrona de FOUT (Flash of Untranslated Text) y destello de tema
         (function() {
-            var savedLang = localStorage.getItem('preferredLang');
+            var savedLang = localStorage.getItem('preferredLang') || sessionStorage.getItem('sessionDetectedLang');
+            if (!savedLang) {
+                var navLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
+                if (navLang.startsWith('es')) savedLang = 'es';
+                else if (navLang.startsWith('en')) savedLang = 'en';
+                else if (navLang.startsWith('de')) savedLang = 'de';
+            }
             if (savedLang && savedLang !== 'de' && ['en', 'es'].indexOf(savedLang) !== -1) {
                 document.documentElement.classList.add('fout-prevent');
-                // Failsafe: asegurar que la página se muestre tras 500ms si falla JS o app.js
                 setTimeout(function() {
                     document.documentElement.classList.remove('fout-prevent');
                 }, 500);
             }
-            // Inicialización síncrona de tema
+            // Inicialización síncrona de tema: Predeterminado es Modo Claro (solo activar dark si está guardado explícitamente)
             var savedTheme = localStorage.getItem('preferredTheme');
-            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            if (savedTheme === 'dark') {
                 document.documentElement.setAttribute('data-theme', 'dark');
             }
         })();

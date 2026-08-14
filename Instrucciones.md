@@ -76,3 +76,23 @@ La carpeta [content/wiki/](file://content/wiki/) está reservada para cuando des
 
 ### ¿Cómo funcionará?
 Cuando decidas configurar Quartz (lo cual requiere el uso de comandos de terminal una única vez), este leerá directamente tu carpeta `wiki/` de Obsidian. Podrás escribir notas normales en Markdown en Obsidian, y aquellas que decidas publicar se convertirán en páginas web interactivas dentro de `tu-dominio.com/wiki` de forma automática cada vez que sincronices con GitHub.
+
+---
+
+## 5. Dominio, DNS y Renovación Automática (`martinsanchez.de`)
+
+### Arquitectura de Dominio y Redirección
+*   **Dominio:** `martinsanchez.de` / `www.martinsanchez.de`
+*   **Registrador (Registrar):** [Spaceship](https://www.spaceship.com) (Plataforma de Namecheap).
+*   **Nameservers (DNS):**
+    *   `launch1.spaceship.net`
+    *   `launch2.spaceship.net`
+*   **Registro A (Hosting Vercel):** `76.76.21.21` (Vercel Edge Anycast).
+*   **Registro CNAME (`www`):** `cname.vercel-dns.com`
+
+### Política de Facturación y Renovación
+*   **Fecha de Registro Inicial:** 28 de mayo de 2026.
+*   **Ciclo de Facturación:** Anual (próximo vencimiento: 28 de mayo de 2027).
+*   **Renovación Automática (*Auto-renew*):** Activada (`ON`) por defecto en Spaceship.
+*   **Cobro Automático:** Spaceship debita automáticamente el costo de renovación entre 15 y 3 días antes de expirar utilizando el método de pago vinculado (tarjeta / PayPal).
+*   **Recordatorio en Calendario:** Programado en Google Calendar (`sanchez.martin093@gmail.com`) para el **15 de mayo de 2027** a fin de verificar fondos y vigencia de la tarjeta asociada.

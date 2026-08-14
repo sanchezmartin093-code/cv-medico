@@ -1,6 +1,22 @@
-// app.js
+// Country to Language Mapping for IP Geolocation
+const GERMAN_COUNTRIES = ['DE', 'AT', 'CH', 'LI', 'LU'];
+const SPANISH_COUNTRIES = [
+    'AR', 'BO', 'CL', 'CO', 'CR', 'CU', 'DO', 'EC', 'ES', 'GQ', 
+    'GT', 'HN', 'MX', 'NI', 'PA', 'PE', 'PR', 'PY', 'SV', 'UY', 'VE'
+];
 
-function setLang(lang, isInitialLoad = false) {
+function getLanguageForCountry(countryCode) {
+    if (!countryCode) return null;
+    const code = countryCode.toUpperCase();
+    if (GERMAN_COUNTRIES.includes(code)) return 'de';
+    if (SPANISH_COUNTRIES.includes(code)) return 'es';
+    return 'en'; // US, UK, CA, AU, and international default
+}
+
+function setLang(lang, isInitialLoad = false, isUserAction = true) {
+    const validLangs = ['de', 'en', 'es'];
+    if (!validLangs.includes(lang)) return;
+
     // 0. Update HTML lang attribute for accessibility and screen readers
     document.documentElement.lang = lang;
 
@@ -48,11 +64,82 @@ function setLang(lang, isInitialLoad = false) {
         }
     });
 
-    // 3. Save language preference in localStorage
-    localStorage.setItem('preferredLang', lang);
+    // 3. Save explicit user preference in localStorage if initiated by user
+    if (isUserAction) {
+        localStorage.setItem('preferredLang', lang);
+    }
 
     // 4. Remove FOUT prevention class to show translated page
     document.documentElement.classList.remove('fout-prevent');
+}
+
+// Asynchronous IP Geolocation Language Detection
+async function detectAndApplyLanguage() {
+    const validLangs = ['de', 'en', 'es'];
+    const savedLang = localStorage.getItem('preferredLang');
+    
+    // 1. If user previously chose manually, respect it immediately
+    if (savedLang && validLangs.includes(savedLang)) {
+        setLang(savedLang, true, false);
+        return;
+    }
+
+    // 2. Check if we already detected via IP in this session
+    const sessionLang = sessionStorage.getItem('sessionDetectedLang');
+    if (sessionLang && validLangs.includes(sessionLang)) {
+        setLang(sessionLang, true, false);
+        return;
+    }
+
+    // 3. Instant heuristic from browser locale to render with zero delay
+    let initialGuess = 'en';
+    const browserLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
+    if (browserLang.startsWith('de')) {
+        initialGuess = 'de';
+    } else if (browserLang.startsWith('es')) {
+        initialGuess = 'es';
+    }
+    setLang(initialGuess, true, false);
+
+    // 4. Query IP Geolocation API asynchronously (fast & non-blocking)
+    try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 2500); // 2.5s timeout safety
+        
+        let countryCode = null;
+        try {
+            const res = await fetch('https://api.country.is/', { signal: controller.signal });
+            if (res.ok) {
+                const data = await res.json();
+                countryCode = data.country;
+            }
+        } catch (e) {
+            // Fallback API if primary service fails
+            try {
+                const res2 = await fetch('https://get.geojs.io/v1/ip/country.json', { signal: controller.signal });
+                if (res2.ok) {
+                    const data2 = await res2.json();
+                    countryCode = data2.country;
+                }
+            } catch (e2) {}
+        } finally {
+            clearTimeout(timeoutId);
+        }
+
+        if (countryCode) {
+            const detectedLang = getLanguageForCountry(countryCode);
+            sessionStorage.setItem('sessionDetectedLang', detectedLang);
+            
+            // Only apply if user hasn't made a manual choice in the meantime
+            if (!localStorage.getItem('preferredLang')) {
+                if (detectedLang !== initialGuess) {
+                    setLang(detectedLang, false, false);
+                }
+            }
+        }
+    } catch (err) {
+        console.warn('GeoIP detection error:', err);
+    }
 }
 
 // Theme Toggle Logic
@@ -61,7 +148,11 @@ function toggleTheme() {
     const currentTheme = html.getAttribute('data-theme');
     const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
     
-    html.setAttribute('data-theme', newTheme);
+    if (newTheme === 'dark') {
+        html.setAttribute('data-theme', 'dark');
+    } else {
+        html.removeAttribute('data-theme');
+    }
     localStorage.setItem('preferredTheme', newTheme);
 
     const themeIcon = document.getElementById('theme-icon');
@@ -87,17 +178,14 @@ document.addEventListener('DOMContentLoaded', () => {
         el.style.transition = 'opacity 0.2s ease-in-out';
     });
 
-    // Check if user has a saved language preference with defensive validation
-    const savedLang = localStorage.getItem('preferredLang');
-    const validLangs = ['de', 'en', 'es'];
-    const activeLang = validLangs.includes(savedLang) ? savedLang : 'de';
-    setLang(activeLang, true);
+    // Detect and apply language based on manual preference, session cache, or IP geolocation
+    detectAndApplyLanguage();
 
-    // Sync theme toggle button icon based on early initialized theme attribute
+    // Sync theme toggle button icon based on early initialized theme attribute (default is light)
     const isDarkTheme = document.documentElement.getAttribute('data-theme') === 'dark';
-    if (isDarkTheme) {
-        const themeIcon = document.getElementById('theme-icon');
-        if (themeIcon) themeIcon.className = 'ph-duotone ph-sun';
+    const themeIcon = document.getElementById('theme-icon');
+    if (themeIcon) {
+        themeIcon.className = isDarkTheme ? 'ph-duotone ph-sun' : 'ph-duotone ph-moon';
     }
 
 
