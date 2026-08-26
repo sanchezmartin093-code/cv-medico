@@ -77,6 +77,7 @@ Cuadro de Honor de la carrera de Medicina, Promoción 2019
 
 **Investigación & Salud Digital**
 
+* **2026:** Curso: Microeconomics: The Power of Markets – University of Pennsylvania (Coursera) [Verificación](https://coursera.org/verify/81HNIE7MS53H)
 * **2026:** Especialización: AI in Healthcare – Stanford University (Coursera) [Verificación](https://coursera.org/verify/specialization/SJ2WK646F65M)
 * **2026:** Curso: FHIR Fundamentals – Medblocks (ID de Certificado: 224A5786-F14D-4A61-8E37-97691F5354AF6)
 * **2026:** Curso: Data Science in Health Technology Assessment – Genentech (Coursera) [Verificación](https://coursera.org/verify/KZ63OLL629G6)

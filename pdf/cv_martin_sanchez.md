@@ -77,6 +77,7 @@ Ehrentafel (Cuadro de honor) des Studiengangs Humanmedizin, Abschlussjahrgang 20
 
 **Forschung & Digital Health**
 
+* **2026:** Kurs: Microeconomics: The Power of Markets – University of Pennsylvania (Coursera) [Verifizierung](https://coursera.org/verify/81HNIE7MS53H)
 * **2026:** Spezialisierungsprogramm: AI in Healthcare – Stanford University (Coursera) [Verifizierung](https://coursera.org/verify/specialization/SJ2WK646F65M)
 * **2026:** Kurs: FHIR Fundamentals – Medblocks (Zertifikat-ID: 224A5786-F14D-4A61-8E37-97691F5354AF6)
 * **2026:** Kurs: Data Science in Health Technology Assessment – Genentech (Coursera) [Verifizierung](https://coursera.org/verify/KZ63OLL629G6)

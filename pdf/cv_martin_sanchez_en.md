@@ -77,6 +77,7 @@ Honor Roll (Cuadro de Honor) of Medical School, Class of 2019
 
 **Research & Digital Health**
 
+* **2026:** Course: Microeconomics: The Power of Markets – University of Pennsylvania (Coursera) [Verification](https://coursera.org/verify/81HNIE7MS53H)
 * **2026:** Specialization: AI in Healthcare – Stanford University (Coursera) [Verification](https://coursera.org/verify/specialization/SJ2WK646F65M)
 * **2026:** Course: FHIR Fundamentals – Medblocks (Certificate ID: 224A5786-F14D-4A61-8E37-97691F5354AF6)
 * **2026:** Course: Data Science in Health Technology Assessment – Genentech (Coursera) [Verification](https://coursera.org/verify/KZ63OLL629G6)
