@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 215" width="830" height="215" role="img" aria-label="Amparal">
+  <defs>
+    <!-- Gradiente turquesa-menta del arco superior y pierna derecha -->
+    <linearGradient id="amparalArchGrad" x1="20%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#3CC3A3" />
+      <stop offset="55%" stop-color="#38BF9F" />
+      <stop offset="100%" stop-color="#48C9A8" />
+    </linearGradient>
+
+    <!-- Gradiente turquesa-océano de la cinta inferior cruzada -->
+    <linearGradient id="amparalRibbonGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1D9FA2" />
+      <stop offset="50%" stop-color="#22B09E" />
+      <stop offset="100%" stop-color="#36C0A2" />
+    </linearGradient>
+
+    <!-- Azul marino profundo para la pierna superior izquierda -->
+    <linearGradient id="amparalNavyGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E2E8F0" />
+    </linearGradient>
+  </defs>
+
+  <!-- ==================== ISOTIPO 'A' ==================== -->
+  <g id="amparal-icon">
+    <!-- 1. Pierna superior izquierda con margen limpio sobre la cinta -->
+    <path d="M 91 49
+             C 96 41, 105 41, 111 49
+             L 119 61
+             C 110 74, 103 87, 97 99
+             C 81 102, 66 107, 52 116
+             C 62 91, 75 68, 91 49 Z"
+          fill="url(#amparalNavyGrad)" />
+
+    <!-- 2A. Tramo superior del arco turquesa -->
+    <path d="M 88 46
+             C 98 31, 114 27, 128 31
+             C 141 35, 151 48, 160 68
+             C 153 76, 146 83, 138 88
+             L 128 71
+             C 120 57, 114 50, 106 49
+             C 99 48, 93 53, 88 61
+             C 86 55, 86 50, 88 46 Z"
+          fill="url(#amparalArchGrad)" />
+
+    <!-- 2B. Tramo inferior de la pierna derecha (alineado con el arco superior) -->
+    <path d="M 158 128
+             C 167 122, 175 115, 183 107
+             L 207 147
+             C 210 153, 206 159, 198 159
+             L 181 159
+             C 174 159, 169 155, 166 148
+             L 158 128 Z"
+          fill="url(#amparalArchGrad)" />
+
+    <!-- 3. Cinta fluida inferior que cruza de abajo-izquierda hacia arriba-derecha -->
+    <path d="M 32 153
+             C 34 134, 48 122, 73 115
+             C 98 108, 127 104, 149 89
+             C 162 80, 170 68, 173 57
+             C 175 52, 180 51, 185 53
+             C 194 57, 200 63, 199 72
+             C 197 86, 185 102, 165 115
+             C 141 131, 110 135, 89 142
+             C 78 146, 72 151, 67 156
+             C 63 159, 58 160, 51 160
+             L 38 160
+             C 33 160, 31 157, 32 153 Z"
+          fill="url(#amparalRibbonGrad)" />
+  </g>
+
+  <!-- ==================== LOGOTIPO 'mparal' EN CURVAS ==================== -->
+  <g id="amparal-wordmark" fill="#FFFFFF">
+    <!-- Letra 'm' -->
+    <path d="M 216 88
+             C 216 84, 219 81, 223 81
+             L 231 81
+             C 235 81, 238 84, 238 88
+             L 238 92
+             C 244 84, 253 80, 264 80
+             C 276 80, 285 85, 290 94
+             C 297 85, 307 80, 320 80
+             C 339 80, 351 92, 351 113
+             L 351 151
+             C 351 155, 348 158, 344 158
+             L 335 158
+             C 331 158, 328 155, 328 151
+             L 328 116
+             C 328 104, 322 98, 312 98
+             C 302 98, 295 105, 295 117
+             L 295 151
+             C 295 155, 292 158, 288 158
+             L 279 158
+             C 275 158, 272 155, 272 151
+             L 272 116
+             C 272 104, 266 98, 256 98
+             C 246 98, 239 105, 239 117
+             L 239 151
+             C 239 155, 236 158, 232 158
+             L 223 158
+             C 219 158, 216 155, 216 151 Z" />
+
+    <!-- Letra 'p' (hueco ajustado para no tocar el asta) -->
+    <path fill-rule="evenodd" d="
+             M 371 88
+             C 371 84, 374 81, 378 81
+             L 386 81
+             C 390 81, 393 84, 393 88
+             L 393 92
+             C 400 84, 410 80, 422 80
+             C 445 80, 462 97, 462 120
+             C 462 143, 445 160, 422 160
+             C 410 160, 400 155, 394 148
+             L 394 182
+             C 394 186, 391 189, 387 189
+             L 378 189
+             C 374 189, 371 186, 371 182 Z
+             M 418 98
+             C 405 98, 396 107, 396 120
+             C 396 133, 405 142, 418 142
+             C 431 142, 440 133, 440 120
+             C 440 107, 431 98, 418 98 Z" />
+
+    <!-- Primera letra 'a' (hueco ajustado) -->
+    <path fill-rule="evenodd" d="
+             M 514 80
+             C 526 80, 536 84, 542 92
+             L 542 88
+             C 542 84, 545 81, 549 81
+             L 557 81
+             C 561 81, 564 84, 564 88
+             L 564 151
+             C 564 155, 561 158, 557 158
+             L 549 158
+             C 545 158, 542 155, 542 151
+             L 542 147
+             C 536 155, 526 160, 514 160
+             C 491 160, 474 143, 474 120
+             C 474 97, 491 80, 514 80 Z
+             M 518 98
+             C 505 98, 496 107, 496 120
+             C 496 133, 505 142, 518 142
+             C 531 142, 539 133, 539 120
+             C 539 107, 531 98, 518 98 Z" />
+
+    <!-- Letra 'r' -->
+    <path d="M 585 88
+             C 585 84, 588 81, 592 81
+             L 600 81
+             C 604 81, 607 84, 607 88
+             L 607 94
+             C 612 85, 621 80, 632 80
+             C 636 80, 639 81, 641 82
+             C 644 83, 645 86, 644 90
+             L 642 97
+             C 641 100, 638 102, 634 101
+             C 632 100, 629 100, 627 100
+             C 615 100, 608 108, 608 122
+             L 608 151
+             C 608 155, 605 158, 601 158
+             L 592 158
+             C 588 158, 585 155, 585 151 Z" />
+
+    <!-- Segunda letra 'a' (hueco ajustado) -->
+    <path fill-rule="evenodd" d="
+             M 689 80
+             C 701 80, 711 84, 717 92
+             L 717 88
+             C 717 84, 720 81, 724 81
+             L 732 81
+             C 736 81, 739 84, 739 88
+             L 739 151
+             C 739 155, 736 158, 732 158
+             L 724 158
+             C 720 158, 717 155, 717 151
+             L 717 147
+             C 711 155, 701 160, 689 160
+             C 666 160, 649 143, 649 120
+             C 649 97, 666 80, 689 80 Z
+             M 693 98
+             C 680 98, 671 107, 671 120
+             C 671 133, 680 142, 693 142
+             C 706 142, 714 133, 714 120
+             C 714 107, 706 98, 693 98 Z" />
+
+    <!-- Letra 'l' -->
+    <path d="M 760 54
+             C 760 50, 763 47, 767 47
+             L 776 47
+             C 780 47, 783 50, 783 54
+             L 783 151
+             C 783 155, 780 158, 776 158
+             L 767 158
+             C 763 158, 760 155, 760 151 Z" />
+  </g>
+</svg>

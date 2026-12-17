@@ -1,372 +1,428 @@
-// Country to Language Mapping for IP Geolocation
-const GERMAN_COUNTRIES = ['DE', 'AT', 'CH', 'LI', 'LU'];
-const SPANISH_COUNTRIES = [
-    'AR', 'BO', 'CL', 'CO', 'CR', 'CU', 'DO', 'EC', 'ES', 'GQ', 
-    'GT', 'HN', 'MX', 'NI', 'PA', 'PE', 'PR', 'PY', 'SV', 'UY', 'VE'
-];
+/* ==========================================================================
+   Martín Sánchez Insfrán — app.js
+   Language (DE/EN/ES), theme, navigation, scroll-spy, reveal, copy email.
+   No third-party requests, no frameworks.
+   ========================================================================== */
+(function () {
+    'use strict';
 
-function getLanguageForCountry(countryCode) {
-    if (!countryCode) return null;
-    const code = countryCode.toUpperCase();
-    if (GERMAN_COUNTRIES.includes(code)) return 'de';
-    if (SPANISH_COUNTRIES.includes(code)) return 'es';
-    return 'en'; // US, UK, CA, AU, and international default
-}
+    var VALID = ['de', 'en', 'es'];
 
-function setLang(lang, isInitialLoad = false, isUserAction = true) {
-    const validLangs = ['de', 'en', 'es'];
-    if (!validLangs.includes(lang)) return;
-
-    // 0. Update HTML lang attribute for accessibility and screen readers
-    document.documentElement.lang = lang;
-
-    // 1. Update the active state on the buttons
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.classList.remove('active');
-        btn.removeAttribute('aria-current');
-    });
-    const activeBtn = document.getElementById('btn-' + lang);
-    if (activeBtn) {
-        activeBtn.classList.add('active');
-        activeBtn.setAttribute('aria-current', 'true');
-    }
-
-    // 2. Translate all elements with class starting with "t-"
-    const elementsToTranslate = document.querySelectorAll('[class*="t-"]');
-    
-    elementsToTranslate.forEach(el => {
-        const translation = el.getAttribute('data-' + lang);
-        const langHref = el.getAttribute('data-' + lang + '-href');
-        
-        // Update link href if a language-specific href is provided
-        if (langHref && el.tagName === 'A') {
-            el.setAttribute('href', langHref);
+    var META = {
+        de: {
+            desc: 'Offizielle Website von Martín Sánchez Insfrán: Facharzt für Innere Medizin und Intensivmedizin aus Paraguay im Approbationsverfahren und Gründer von AMPARAL, der Kliniksoftware für Paraguay. Publikationen (JAMA 2026) und Open-Source-Projekte.',
+            ogTitle: 'Martín Sánchez Insfrán | Arzt in Anerkennung · Gründer von AMPARAL',
+            ogLocale: 'de_DE',
+            navOpen: 'Menü öffnen',
+            navClose: 'Menü schließen',
+            copy: 'Kopieren',
+            copied: 'Kopiert!',
+            copiedStatus: 'E-Mail-Adresse kopiert.'
+        },
+        en: {
+            desc: 'Official website of Martín Sánchez Insfrán, MD: Internal Medicine and Critical Care specialist from Paraguay in the German licensure process and founder of AMPARAL, clinic software for Paraguay. Publications (JAMA 2026) and open-source projects.',
+            ogTitle: 'Martín Sánchez Insfrán, MD | Founder of AMPARAL · Internal Medicine & Critical Care',
+            ogLocale: 'en_US',
+            navOpen: 'Open menu',
+            navClose: 'Close menu',
+            copy: 'Copy',
+            copied: 'Copied!',
+            copiedStatus: 'Email address copied.'
+        },
+        es: {
+            desc: 'Web oficial del Dr. Martín Sánchez Insfrán: especialista en Medicina Interna y Cuidados Intensivos de Paraguay en proceso de homologación en Alemania y fundador de AMPARAL, el software clínico para Paraguay. Publicaciones (JAMA 2026) y proyectos open source.',
+            ogTitle: 'Dr. Martín Sánchez Insfrán | Fundador de AMPARAL · Medicina Interna y Cuidados Intensivos',
+            ogLocale: 'es_ES',
+            navOpen: 'Abrir menú',
+            navClose: 'Cerrar menú',
+            copy: 'Copiar',
+            copied: '¡Copiado!',
+            copiedStatus: 'Dirección de correo copiada.'
         }
-        
-        if (translation) {
-            if (el.tagName === 'TITLE') {
-                document.title = translation;
-            } else {
-                if (isInitialLoad) {
-                    el.innerText = translation;
-                } else {
-                    // Smooth fade out
-                    el.style.opacity = 0;
-                    
-                    setTimeout(() => {
-                        // Change text
-                        el.innerText = translation;
-                        // Fade back in
-                        el.style.opacity = 1;
-                    }, 200); // 200ms delay matches the CSS transition
-                }
-            }
-        }
-    });
-
-    // 3. Save explicit user preference in localStorage if initiated by user
-    if (isUserAction) {
-        localStorage.setItem('preferredLang', lang);
-    }
-
-    // 4. Remove FOUT prevention class to show translated page
-    document.documentElement.classList.remove('fout-prevent');
-}
-
-// Asynchronous IP Geolocation Language Detection
-async function detectAndApplyLanguage() {
-    const validLangs = ['de', 'en', 'es'];
-    const savedLang = localStorage.getItem('preferredLang');
-    
-    // 1. If user previously chose manually, respect it immediately
-    if (savedLang && validLangs.includes(savedLang)) {
-        setLang(savedLang, true, false);
-        return;
-    }
-
-    // 2. Check if we already detected via IP in this session
-    const sessionLang = sessionStorage.getItem('sessionDetectedLang');
-    if (sessionLang && validLangs.includes(sessionLang)) {
-        setLang(sessionLang, true, false);
-        return;
-    }
-
-    // 3. Instant heuristic from browser locale to render with zero delay
-    let initialGuess = 'en';
-    const browserLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
-    if (browserLang.startsWith('de')) {
-        initialGuess = 'de';
-    } else if (browserLang.startsWith('es')) {
-        initialGuess = 'es';
-    }
-    setLang(initialGuess, true, false);
-
-    // 4. Query IP Geolocation API asynchronously (fast & non-blocking)
-    try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 2500); // 2.5s timeout safety
-        
-        let countryCode = null;
-        try {
-            const res = await fetch('https://api.country.is/', { signal: controller.signal });
-            if (res.ok) {
-                const data = await res.json();
-                countryCode = data.country;
-            }
-        } catch (e) {
-            // Fallback API if primary service fails
-            try {
-                const res2 = await fetch('https://get.geojs.io/v1/ip/country.json', { signal: controller.signal });
-                if (res2.ok) {
-                    const data2 = await res2.json();
-                    countryCode = data2.country;
-                }
-            } catch (e2) {}
-        } finally {
-            clearTimeout(timeoutId);
-        }
-
-        if (countryCode) {
-            const detectedLang = getLanguageForCountry(countryCode);
-            sessionStorage.setItem('sessionDetectedLang', detectedLang);
-            
-            // Only apply if user hasn't made a manual choice in the meantime
-            if (!localStorage.getItem('preferredLang')) {
-                if (detectedLang !== initialGuess) {
-                    setLang(detectedLang, false, false);
-                }
-            }
-        }
-    } catch (err) {
-        console.warn('GeoIP detection error:', err);
-    }
-}
-
-// Theme Toggle Logic
-function toggleTheme() {
-    const html = document.documentElement;
-    const currentTheme = html.getAttribute('data-theme');
-    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    
-    if (newTheme === 'dark') {
-        html.setAttribute('data-theme', 'dark');
-    } else {
-        html.removeAttribute('data-theme');
-    }
-    localStorage.setItem('preferredTheme', newTheme);
-
-    const themeIcon = document.getElementById('theme-icon');
-    if (themeIcon) {
-        // Rotación y achicado de salida
-        themeIcon.style.transform = 'rotate(180deg) scale(0)';
-        
-        setTimeout(() => {
-            // Actualización del icono según el nuevo tema
-            themeIcon.className = newTheme === 'dark' ? 'ph-duotone ph-sun' : 'ph-duotone ph-moon';
-            // Giro y escala de entrada
-            themeIcon.style.transform = 'rotate(0deg) scale(1)';
-        }, 150);
-    }
-}
-
-
-
-// Initialization on page load
-document.addEventListener('DOMContentLoaded', () => {
-    // Ensure smooth transitions are set dynamically or via CSS
-    document.querySelectorAll('[class*="t-"]').forEach(el => {
-        el.style.transition = 'opacity 0.2s ease-in-out';
-    });
-
-    // Detect and apply language based on manual preference, session cache, or IP geolocation
-    detectAndApplyLanguage();
-
-    // Sync theme toggle button icon based on early initialized theme attribute (default is light)
-    const isDarkTheme = document.documentElement.getAttribute('data-theme') === 'dark';
-    const themeIcon = document.getElementById('theme-icon');
-    if (themeIcon) {
-        themeIcon.className = isDarkTheme ? 'ph-duotone ph-sun' : 'ph-duotone ph-moon';
-    }
-
-
-    // 🚀 MULTI-DIRECTIONAL SCROLL ANIMATIONS
-    // 1. Add specific hidden classes based on element type for dynamic feel
-    document.querySelectorAll('.section-title, .timeline-item').forEach(el => {
-        el.classList.add('reveal-up'); // Text cascades up
-    });
-
-    document.querySelectorAll('.card').forEach((el, index) => {
-        // Alternating sides for cards based on grid index
-        if (index % 2 === 0) {
-            el.classList.add('reveal-left');
-        } else {
-            el.classList.add('reveal-right');
-        }
-    });
-
-    // Zoom effect for main images or big standalone elements
-    document.querySelectorAll('.hero-image, .contact-card').forEach(el => {
-        el.classList.add('reveal-zoom');
-    });
-
-    // 2. Setup Observer with cascade delay (delay increases slightly for each item in view)
-    const observerOptions = {
-        threshold: 0.15,
-        rootMargin: "0px 0px -50px 0px"
     };
 
-    const observer = new IntersectionObserver((entries) => {
-        let delay = 0;
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                // Cascading effect
-                setTimeout(() => {
-                    entry.target.classList.add('reveal-visible');
-                }, delay);
-                delay += 100; // 100ms offset for each consecutive element
-                
-                observer.unobserve(entry.target);
+    var currentLang = 'de';
+
+    function getLang() {
+        var l = document.documentElement.getAttribute('data-lang');
+        return VALID.indexOf(l) !== -1 ? l : 'de';
+    }
+
+    function setMeta(id, value) {
+        if (!value) return;
+        var el = document.getElementById(id);
+        if (el) el.setAttribute('content', value);
+    }
+
+    /* ---------- Translation ---------- */
+    function applyTranslations(lang) {
+        var meta = META[lang];
+
+        document.documentElement.lang = lang;
+        document.documentElement.setAttribute('data-lang', lang);
+        currentLang = lang;
+
+        // Text nodes (leaf elements only)
+        document.querySelectorAll('[data-de], [data-en], [data-es]').forEach(function (el) {
+            var value = el.getAttribute('data-' + lang);
+            if (value === null) return;
+            if (el.tagName === 'TITLE') {
+                document.title = value;
+            } else {
+                el.textContent = value;
             }
         });
-    }, observerOptions);
 
-    // 3. Start observing after a tiny delay to ensure browser paints the hidden state first
-    setTimeout(() => {
-        document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-zoom').forEach(el => observer.observe(el));
-    }, 100);
-
-    // 🚀 PREMIUM DESIGN INJECTIONS
-    
-    // A. Spotlight Glow Effect on Bento Cards
-    document.querySelectorAll('.bento-card').forEach(card => {
-        card.addEventListener('mousemove', e => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            card.style.setProperty('--mouse-x', `${x}px`);
-            card.style.setProperty('--mouse-y', `${y}px`);
-        });
-    });
-
-    // B. Magnetic Buttons
-    document.querySelectorAll('.btn-primary').forEach(btn => {
-        btn.addEventListener('mousemove', e => {
-            const rect = btn.getBoundingClientRect();
-            const x = e.clientX - rect.left - rect.width / 2;
-            const y = e.clientY - rect.top - rect.height / 2;
-            btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
-        });
-        btn.addEventListener('mouseleave', () => {
-            btn.style.transform = 'translate(0px, 0px)';
-        });
-    });
-
-    // C. Timeline SVG Animation (Draw on Scroll)
-    const timelineSvg = document.getElementById('academic-timeline');
-    const path = document.getElementById('timeline-path');
-    
-    if (timelineSvg && path) {
-        const updatePath = () => {
-            const height = timelineSvg.offsetHeight;
-            // Draw a subtle elegant curve through the timeline
-            path.setAttribute('d', `M 12 0 C 12 ${height*0.2}, 30 ${height*0.3}, 12 ${height*0.5} C -6 ${height*0.7}, 12 ${height*0.8}, 12 ${height}`);
-            
-            const length = path.getTotalLength();
-            path.style.strokeDasharray = length;
-            path.style.strokeDashoffset = length;
-            return length;
-        };
-
-        let pathLength = updatePath();
-        
-        // Handle window resize gracefully
-        window.addEventListener('resize', () => {
-            pathLength = updatePath();
+        // Language-specific hrefs
+        document.querySelectorAll('[data-de-href], [data-en-href], [data-es-href]').forEach(function (el) {
+            var href = el.getAttribute('data-' + lang + '-href');
+            if (href) el.setAttribute('href', href);
         });
 
-        // Sync drawing with scroll position
-        window.addEventListener('scroll', () => {
-            const rect = timelineSvg.getBoundingClientRect();
-            // Start drawing when timeline enters viewport, finish when it leaves
-            const scrollPercent = (window.innerHeight - rect.top) / (rect.height + window.innerHeight * 0.5);
-            const drawPercent = Math.max(0, Math.min(1, scrollPercent));
-            path.style.strokeDashoffset = pathLength - (pathLength * drawPercent);
-        }, { passive: true });
-        
-        // Initial trigger
-        window.dispatchEvent(new Event('scroll'));
-    }
-
-    // D. Email Clipboard Copy Action
-    const copyBtn = document.getElementById('copy-email-btn');
-    const copyText = document.getElementById('copy-btn-text');
-    const copyIcon = document.getElementById('copy-icon');
-    
-    if (copyBtn && copyText && copyIcon) {
-        copyBtn.addEventListener('click', () => {
-            // Obtenemos el correo del elemento ya descifrado para evitar hardcodearlo en JS
-            const emailLink = document.querySelector('.contact-email');
-            const email = emailLink ? emailLink.innerText : ('sanchez' + '.martin093' + '@' + 'gmail.com');
-            
-            navigator.clipboard.writeText(email).then(() => {
-                // Success feedback
-                copyBtn.classList.add('copied');
-                
-                // Get active language from html tag
-                const currentLang = document.documentElement.lang || 'de';
-                
-                // Set temporary text based on active language
-                let feedbackText = "Kopiert!";
-                if (currentLang === 'es') feedbackText = "¡Copiado!";
-                else if (currentLang === 'en') feedbackText = "Copied!";
-                
-                copyText.innerText = feedbackText;
-                copyIcon.className = "ph-duotone ph-check";
-                
-                setTimeout(() => {
-                    copyBtn.classList.remove('copied');
-                    
-                    // Revert to translation text
-                    const originalText = copyBtn.getAttribute('data-' + currentLang) || "Kopieren";
-                    copyText.innerText = originalText;
-                    copyIcon.className = "ph-duotone ph-copy";
-                }, 2000);
-            }).catch(err => {
-                console.error('Failed to copy email: ', err);
-            });
+        // Language-specific alt text
+        document.querySelectorAll('[data-de-alt], [data-en-alt], [data-es-alt]').forEach(function (el) {
+            var alt = el.getAttribute('data-' + lang + '-alt');
+            if (alt !== null) el.setAttribute('alt', alt);
         });
-    }
 
-    // 🚀 ANTI-BOT HYBRID DECRYPTION SYSTEM
-    // Decrypts contact data split into fragments in the HTML
-    document.querySelectorAll('.secure-data').forEach(el => {
-        const type = el.getAttribute('data-type');
-        const p1 = el.getAttribute('data-p1') || '';
-        const p2 = el.getAttribute('data-p2') || '';
-        const p3 = el.getAttribute('data-p3') || '';
-        const p4 = el.getAttribute('data-p4') || '';
-        
-        let content = '';
-        
-        if (type === 'email') {
-            content = p1 + p2 + '@' + p3;
-            const cssClass = el.getAttribute('data-class') || '';
-            el.innerHTML = `<a href="mailto:${content}" class="${cssClass}">${content}</a>`;
-        } else if (type === 'phone') {
-            content = p1 + p2 + p3 + p4;
-            el.innerHTML = content;
-        } else if (type === 'address') {
-            content = p1 + '<br>' + p2 + '<br>' + p3;
-            el.innerHTML = content;
+        // Language-specific aria-label
+        document.querySelectorAll('[data-de-aria-label], [data-en-aria-label], [data-es-aria-label]').forEach(function (el) {
+            var label = el.getAttribute('data-' + lang + '-aria-label');
+            if (label) el.setAttribute('aria-label', label);
+        });
+
+        // Language switcher state
+        document.querySelectorAll('.lang-btn').forEach(function (btn) {
+            var on = btn.id === 'btn-' + lang;
+            btn.classList.toggle('active', on);
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+
+        // Mobile menu label
+        var navToggle = document.getElementById('nav-toggle');
+        if (navToggle) {
+            var open = navToggle.getAttribute('aria-expanded') === 'true';
+            navToggle.setAttribute('aria-label', open ? meta.navClose : meta.navOpen);
         }
-        
-        // Remove traces from the DOM
-        el.removeAttribute('data-p1');
-        el.removeAttribute('data-p2');
-        el.removeAttribute('data-p3');
-        el.removeAttribute('data-p4');
-        el.removeAttribute('data-type');
-        el.removeAttribute('data-class');
-        el.classList.remove('secure-data');
-    });
-});
+
+        // Copy button label (unless currently showing "copied")
+        var copyBtn = document.getElementById('copy-email-btn');
+        var copyText = document.getElementById('copy-btn-text');
+        if (copyText && !(copyBtn && copyBtn.classList.contains('copied'))) {
+            copyText.textContent = meta.copy;
+        }
+
+        // Meta tags (index only — legal pages don't carry these IDs)
+        setMeta('meta-description', meta.desc);
+        setMeta('og-description', meta.desc);
+        setMeta('tw-description', meta.desc);
+        setMeta('og-title', meta.ogTitle);
+        setMeta('tw-title', meta.ogTitle);
+        setMeta('og-locale', meta.ogLocale);
+
+        document.documentElement.classList.remove('fout-prevent');
+    }
+
+    window.setLang = function (lang, options) {
+        if (VALID.indexOf(lang) === -1) return;
+        options = options || {};
+        var initial = !!options.initial;
+        var persist = options.persist !== false && !initial;
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var isHidden = document.documentElement.classList.contains('fout-prevent') || document.body.style.opacity === '0';
+
+        if (persist) {
+            try { localStorage.setItem('preferredLang', lang); } catch (e) {}
+        }
+
+        if (initial || isHidden || reduceMotion || lang === currentLang) {
+            applyTranslations(lang);
+            return;
+        }
+
+        // Soft crossfade while switching languages
+        document.body.style.opacity = '0';
+        window.setTimeout(function () {
+            applyTranslations(lang);
+            document.body.style.opacity = '';
+        }, 170);
+    };
+
+    /* ---------- Theme ---------- */
+    function syncThemeUI() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        var btn = document.getElementById('theme-toggle');
+        if (btn) btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+
+    window.toggleTheme = function () {
+        var d = document.documentElement;
+        var next = d.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        var apply = function () {
+            if (next === 'dark') d.setAttribute('data-theme', 'dark');
+            else d.removeAttribute('data-theme');
+            try { localStorage.setItem('preferredTheme', next); } catch (e) {}
+            syncThemeUI();
+        };
+        if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            try {
+                document.startViewTransition(apply);
+                return;
+            } catch (e) { /* fall through */ }
+        }
+        apply();
+    };
+
+    /* ---------- Email copy ---------- */
+    function legacyCopy(text, done) {
+        try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            done(!!ok);
+        } catch (e) {
+            done(false);
+        }
+    }
+
+    function initCopyEmail() {
+        var btn = document.getElementById('copy-email-btn');
+        var textEl = document.getElementById('copy-btn-text');
+        var statusEl = document.getElementById('copy-status');
+        if (!btn || !textEl) return;
+
+        btn.addEventListener('click', function () {
+            var emailLink = document.querySelector('.contact-email');
+            var email = emailLink
+                ? emailLink.textContent.trim()
+                : ('sanchez' + '.martin093' + '@' + 'gmail.com');
+
+            var onCopied = function (ok) {
+                if (!ok) return;
+                var lang = currentLang || getLang();
+                btn.classList.add('copied');
+                textEl.textContent = META[lang].copied;
+                if (statusEl) statusEl.textContent = META[lang].copiedStatus;
+
+                window.clearTimeout(btn._copyTimer);
+                btn._copyTimer = window.setTimeout(function () {
+                    btn.classList.remove('copied');
+                    var l = currentLang || getLang();
+                    textEl.textContent = META[l].copy;
+                    if (statusEl) statusEl.textContent = '';
+                }, 2200);
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email)
+                    .then(function () { onCopied(true); })
+                    .catch(function () { legacyCopy(email, onCopied); });
+            } else {
+                legacyCopy(email, onCopied);
+            }
+        });
+    }
+
+    /* ---------- Anti-bot contact decryption ---------- */
+    function initSecureData() {
+        document.querySelectorAll('.secure-data').forEach(function (el) {
+            var type = el.getAttribute('data-type');
+            var p1 = el.getAttribute('data-p1') || '';
+            var p2 = el.getAttribute('data-p2') || '';
+            var p3 = el.getAttribute('data-p3') || '';
+            var p4 = el.getAttribute('data-p4') || '';
+
+            if (type === 'email') {
+                var content = p1 + p2 + '@' + p3;
+                var cls = el.getAttribute('data-class') || '';
+                el.innerHTML = '';
+                var a = document.createElement('a');
+                a.href = 'mailto:' + content;
+                a.textContent = content;
+                if (cls) a.className = cls;
+                el.appendChild(a);
+            } else if (type === 'phone') {
+                el.textContent = p1 + p2 + p3 + p4;
+            } else if (type === 'address') {
+                el.innerHTML = '';
+                [p1, p2, p3].forEach(function (part, i) {
+                    if (i > 0) el.appendChild(document.createElement('br'));
+                    el.appendChild(document.createTextNode(part));
+                });
+            } else {
+                return;
+            }
+
+            el.removeAttribute('data-p1');
+            el.removeAttribute('data-p2');
+            el.removeAttribute('data-p3');
+            el.removeAttribute('data-p4');
+            el.removeAttribute('data-type');
+            el.removeAttribute('data-class');
+            el.classList.remove('secure-data');
+        });
+    }
+
+    /* ---------- Mobile navigation ---------- */
+    function initNav() {
+        var header = document.getElementById('site-header');
+        var toggle = document.getElementById('nav-toggle');
+        var menu = document.getElementById('nav-menu');
+        if (!header || !toggle) return;
+
+        function setOpen(open) {
+            header.classList.toggle('nav-open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            var meta = META[currentLang || getLang()];
+            toggle.setAttribute('aria-label', open ? meta.navClose : meta.navOpen);
+        }
+
+        toggle.addEventListener('click', function () {
+            setOpen(!header.classList.contains('nav-open'));
+        });
+
+        if (menu) {
+            menu.querySelectorAll('a').forEach(function (a) {
+                a.addEventListener('click', function () { setOpen(false); });
+            });
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && header.classList.contains('nav-open')) {
+                setOpen(false);
+                toggle.focus();
+            }
+        });
+
+        document.addEventListener('click', function (e) {
+            if (header.classList.contains('nav-open') && !header.contains(e.target)) setOpen(false);
+        });
+
+        var lastWide = window.innerWidth > 1080;
+        window.addEventListener('resize', function () {
+            var wide = window.innerWidth > 1080;
+            if (wide !== lastWide) {
+                lastWide = wide;
+                if (wide) setOpen(false);
+            }
+        }, { passive: true });
+    }
+
+    /* ---------- Header state + scroll progress ---------- */
+    function initScrollUI() {
+        var header = document.getElementById('site-header');
+        var bar = document.getElementById('scroll-progress');
+        var ticking = false;
+
+        function update() {
+            ticking = false;
+            var y = window.scrollY || window.pageYOffset || 0;
+            if (header) header.classList.toggle('is-scrolled', y > 8);
+            if (bar) {
+                var max = document.documentElement.scrollHeight - window.innerHeight;
+                var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+                bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+            }
+        }
+
+        function onScroll() {
+            if (!ticking) {
+                ticking = true;
+                window.requestAnimationFrame(update);
+            }
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll, { passive: true });
+        update();
+    }
+
+    /* ---------- Scroll spy for section nav ---------- */
+    function initScrollSpy() {
+        var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+        if (!links.length || !('IntersectionObserver' in window)) return;
+
+        var map = {};
+        var targets = [];
+        links.forEach(function (a) {
+            var id = a.getAttribute('href').slice(1);
+            var sec = document.getElementById(id);
+            if (sec) {
+                map[id] = a;
+                targets.push(sec);
+            }
+        });
+        if (!targets.length) return;
+
+        function setActive(id) {
+            links.forEach(function (a) {
+                var on = a === map[id];
+                a.classList.toggle('active', on);
+                if (on) a.setAttribute('aria-current', 'location');
+                else a.removeAttribute('aria-current');
+            });
+        }
+
+        var spy = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) setActive(entry.target.id);
+            });
+        }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+
+        targets.forEach(function (t) { spy.observe(t); });
+    }
+
+    /* ---------- Reveal on scroll ---------- */
+    function initReveal() {
+        var els = document.querySelectorAll('[data-reveal]');
+        if (!els.length) return;
+
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceMotion || !('IntersectionObserver' in window)) {
+            els.forEach(function (el) { el.classList.add('is-visible'); });
+            return;
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+
+        els.forEach(function (el) { observer.observe(el); });
+    }
+
+    /* ---------- Boot ---------- */
+    function boot() {
+        var lang = getLang();
+
+        // Apply the language selected by init.js without animation
+        applyTranslations(lang);
+        if (lang !== 'de') {
+            try { sessionStorage.setItem('sessionLang', lang); } catch (e) {}
+        }
+
+        syncThemeUI();
+        initNav();
+        initScrollUI();
+        initScrollSpy();
+        initReveal();
+        initCopyEmail();
+        initSecureData();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+    } else {
+        boot();
+    }
+})();

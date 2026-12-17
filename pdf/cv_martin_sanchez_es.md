@@ -13,6 +13,8 @@
 * **Nacionalidad:** Paraguaya
 * **Dirección:** Asunción, Paraguay
 * **E-Mail:** sanchez.martin093@gmail.com
+* **Sitio Web:** [www.martinsanchez.de](https://www.martinsanchez.de)
+* **ORCID:** [0000-0003-4138-9668](https://orcid.org/0000-0003-4138-9668)
 
 ## Perfil Breve
 
@@ -88,6 +90,7 @@ Cuadro de Honor de la carrera de Medicina, Promoción 2019
 
 ## Publicaciones Científicas
 
+* **2026:** Blok SG, de Grooth HJ, Pisani L, et al; **PRoFLUID Investigators** (Colaborador / Investigador de centro: **Martín Sánchez**). [Fluid Therapy in Mechanically Ventilated Critically Ill Adult Patients](https://doi.org/10.1001/jama.2026.21291). **JAMA** (Journal of the American Medical Association). 2026. doi: 10.1001/jama.2026.21291.
 * **2022:** Sánchez-Insfrán José, Daiub María Eulalia, Llanes Rossana. [Anemia hemolítica mixta tras infección por SARS-CoV-2 en un paciente con infección por el virus de la hepatitis B](https://www.scielo.cl/scielo.php?script=sci_arttext&pid=S0716-10182022000400472). Rev. chil. infectol. 2022; 39(4): 472-476.
 * **2022:** Sánchez Insfrán, José Martín. [Artritis gotosa crónica](https://doi.org/10.18004/rvspmi/2312-3893/2022.09.01.147). Revista Virtual de la Sociedad Paraguaya de Medicina Interna, 9(1), 147-148.
 * **2019:** Sánchez Insfrán, José Martín, et al. [Intoxicaciones por plantas en el Centro Nacional de Toxicología en el período 2011 - 2017. Asunción, Paraguay](https://scielo.iics.una.py/scielo.php?script=sci_arttext&pid=S2312-38932019000200011). Revista Virtual de la Sociedad Paraguaya de Medicina Interna, 6(2), 11-20.

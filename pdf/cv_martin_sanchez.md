@@ -13,6 +13,8 @@
 * **Staatsangehörigkeit:** Paraguayisch
 * **Anschrift:** Asunción, Paraguay
 * **E-Mail:** sanchez.martin093@gmail.com
+* **Website:** [www.martinsanchez.de](https://www.martinsanchez.de)
+* **ORCID:** [0000-0003-4138-9668](https://orcid.org/0000-0003-4138-9668)
 
 ## Kurzprofil
 
@@ -88,6 +90,7 @@ Ehrentafel (Cuadro de honor) des Studiengangs Humanmedizin, Abschlussjahrgang 20
 
 ## Wissenschaftliche Publikationen
 
+* **2026:** Blok SG, de Grooth HJ, Pisani L, et al; **PRoFLUID Investigators** (Mitarbeiter / Prüfarzt am Zentrum: **Martín Sánchez**). [Fluid Therapy in Mechanically Ventilated Critically Ill Adult Patients](https://doi.org/10.1001/jama.2026.21291). **JAMA** (Journal of the American Medical Association). 2026. doi: 10.1001/jama.2026.21291.
 * **2022:** Sánchez-Insfrán José, Daiub María Eulalia, Llanes Rossana. [Gemischte hämolytische Anämie nach SARS-CoV-2-Infektion bei einem Patienten mit Hepatitis-B-Virusinfektion](https://www.scielo.cl/scielo.php?script=sci_arttext&pid=S0716-10182022000400472). Rev. chil. infectol. 2022; 39(4): 472-476.
 * **2022:** Sánchez Insfrán, José Martín. [Chronische Gichtarthritis](https://doi.org/10.18004/rvspmi/2312-3893/2022.09.01.147). Revista Virtual de la Sociedad Paraguaya de Medicina Interna, 9(1), 147-148.
 * **2019:** Sánchez Insfrán, José Martín, et al. [Pflanzenvergiftungen im Nationalen Toxikologiezentrum im Zeitraum 2011 - 2017. Asunción, Paraguay](https://scielo.iics.una.py/scielo.php?script=sci_arttext&pid=S2312-38932019000200011). Revista Virtual de la Sociedad Paraguaya de Medicina Interna, 6(2), 11-20.
