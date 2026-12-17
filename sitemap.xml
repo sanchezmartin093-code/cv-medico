@@ -11,13 +11,13 @@
         <xhtml:link rel="alternate" hreflang="x-default" href="https://www.martinsanchez.de/"/>
     </url>
     <url>
-        <loc>https://www.martinsanchez.de/impressum.html</loc>
+        <loc>https://www.martinsanchez.de/impressum</loc>
         <lastmod>2026-12-17</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.3</priority>
     </url>
     <url>
-        <loc>https://www.martinsanchez.de/datenschutz.html</loc>
+        <loc>https://www.martinsanchez.de/datenschutz</loc>
         <lastmod>2026-12-17</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.3</priority>
