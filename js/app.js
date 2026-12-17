@@ -304,9 +304,9 @@
             if (header.classList.contains('nav-open') && !header.contains(e.target)) setOpen(false);
         });
 
-        var lastWide = window.innerWidth > 1080;
+        var lastWide = window.innerWidth > 960;
         window.addEventListener('resize', function () {
-            var wide = window.innerWidth > 1080;
+            var wide = window.innerWidth > 960;
             if (wide !== lastWide) {
                 lastWide = wide;
                 if (wide) setOpen(false);
