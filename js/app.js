@@ -10,7 +10,7 @@
 
     var META = {
         de: {
-            desc: 'Offizielle Website von Martín Sánchez Insfrán: Facharzt für Innere Medizin und Intensivmedizin aus Paraguay im Approbationsverfahren und Gründer von AMPARAL, der Kliniksoftware für Paraguay. Publikationen (JAMA 2026) und Open-Source-Projekte.',
+            desc: 'Offizielle Website von Martín Sánchez Insfrán: Facharzt für Innere Medizin und Intensivmedizin in Asunción (Paraguay), mit geplantem Umzug nach Deutschland (FSP-Vorbereitung) und Gründer von AMPARAL. Publikationen (JAMA 2026) und Open-Source-Projekte.',
             ogTitle: 'Martín Sánchez Insfrán | Arzt in Anerkennung · Gründer von AMPARAL',
             ogLocale: 'de_DE',
             navOpen: 'Menü öffnen',
@@ -20,7 +20,7 @@
             copiedStatus: 'E-Mail-Adresse kopiert.'
         },
         en: {
-            desc: 'Official website of Martín Sánchez Insfrán, MD: Internal Medicine and Critical Care specialist from Paraguay in the German licensure process and founder of AMPARAL, clinic software for Paraguay. Publications (JAMA 2026) and open-source projects.',
+            desc: 'Official website of Martín Sánchez Insfrán, MD: Internal Medicine and Critical Care specialist practicing in Asunción, Paraguay, planning to relocate to Germany (FSP preparation), and founder of AMPARAL. Publications (JAMA 2026) and open-source projects.',
             ogTitle: 'Martín Sánchez Insfrán, MD | Founder of AMPARAL · Internal Medicine & Critical Care',
             ogLocale: 'en_US',
             navOpen: 'Open menu',
@@ -30,7 +30,7 @@
             copiedStatus: 'Email address copied.'
         },
         es: {
-            desc: 'Web oficial del Dr. Martín Sánchez Insfrán: especialista en Medicina Interna y Cuidados Intensivos de Paraguay en proceso de homologación en Alemania y fundador de AMPARAL, el software clínico para Paraguay. Publicaciones (JAMA 2026) y proyectos open source.',
+            desc: 'Web oficial del Dr. Martín Sánchez Insfrán: especialista en Medicina Interna y Cuidados Intensivos en ejercicio en Asunción, Paraguay, con planes de traslado a Alemania (preparando el FSP) y fundador de AMPARAL. Publicaciones (JAMA 2026) y proyectos open source.',
             ogTitle: 'Dr. Martín Sánchez Insfrán | Fundador de AMPARAL · Medicina Interna y Cuidados Intensivos',
             ogLocale: 'es_ES',
             navOpen: 'Abrir menú',
